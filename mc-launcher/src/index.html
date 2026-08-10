@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>MC Launcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="topbar">
+    <span id="app-title">MC Launcher</span>
+    <div id="account-box">
+      <span id="account-name">No conectado</span>
+      <button id="login-btn">Iniciar sesión</button>
+    </div>
+  </div>
+
+  <div id="profiles" class="profiles-grid"></div>
+
+  <div id="login-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Iniciar sesión con Microsoft</h2>
+      <p>Entrá a <a id="verif-link" href="#" target="_blank"></a> y escribí este código:</p>
+      <div id="user-code"></div>
+      <p class="hint">Esperando confirmación...</p>
+    </div>
+  </div>
+
+  <div id="log-panel" class="hidden">
+    <pre id="log-content"></pre>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
