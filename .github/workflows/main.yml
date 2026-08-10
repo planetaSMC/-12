@@ -1,0 +1,33 @@
+name: Compilar Launcher para Windows
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar código del repo
+        uses: actions/checkout@v4
+
+      - name: Instalar Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependencias del frontend
+        run: npm install
+
+      - name: Compilar el instalador (.exe)
+        run: npm run build
+
+      - name: Subir el instalador como artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: MC-Launcher-Windows-Installer
+          path: src-tauri/target/release/bundle/nsis/*.exe
